@@ -20,4 +20,4 @@ Maintain **`Design.md`** at the project root.
 - **Purpose** — one line.
 - **In → out** — every tensor with shape, dtype, value range.
 - **Flow** — steps in order, formulas and losses, learned vs fixed, branching and special cases. Give this the most room.
-- **Why this way** — what was rejected, what would overturn it, linked to its ADR, experiment file or paper. Skip for unremarkable stages; don't manufacture rationale.
+- **Why this way** — what was rejected, what would overturn it, linked to its ADR, issue or paper. Skip for unremarkable stages; don't manufacture rationale.

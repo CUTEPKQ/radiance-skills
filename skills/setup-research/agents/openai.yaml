@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Research"
+  short_description: "Configure a research repo's issue tracker, commands, and doc pointers"
+policy:
+  allow_implicit_invocation: false
