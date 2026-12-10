@@ -47,7 +47,7 @@ npx skills@latest add CUTEPKQ/radiance-skills
 ```bash
 /setup-research          # 每个项目跑一次 —— 配置 issue tracker、启动命令、目录与文档指针
 /grill-me                # 追问到底 —— 直到方案与设计树的每个分支都落定
-/to-spec                 # 当前会话直接实现就跳过它 —— 发 Spec Issue，选择委派执行或先留着以后做
+/to-spec                 # 发 Spec Issue，随后选择继续实现、委派执行或稍后再做
 /design                  # 直接编写或更新 Design.md
 /pipeline-figure-style   # 画方法图，或给已有的图挑毛病
 /academic-page           # 把报告、memo 做成单页 HTML
@@ -67,7 +67,7 @@ npx skills@latest add CUTEPKQ/radiance-skills
 
 ### 📋 [to-spec](../skills/to-spec/SKILL.md)
 
-打算在当前会话直接写代码时跳过 `/to-spec` 即可；需要追踪正式实验、跨会话留档或委派给子 agent 时再调用。把已对齐内容综合为 `Problem Statement`、`Solution`、`Implementation Decisions`（模块与配置接口、tensor/mask 契约、checkpoint 兼容性与运行时约束）、`Testing Decisions` 与 `Out of Scope` 并发布到 issue tracker（标 `exp` 或 `eng`），随后询问：**委派给新 subagent 或其他 agent**（如 T3 Code `delegate_task`，仅传上下文指针而不重复粘贴全文），还是**先留着以后做**。接手该 issue 的 agent 按 `docs/agents/issue-tracker.md` 里的规约执行与回写结果。
+`/grill-me` 之后按需调用（小改动可直接写代码；需要留档、委派或稍后再做时用 `/to-spec`）。把已对齐内容综合为 `Problem Statement`、`Solution`、`Implementation Decisions`（模块与配置接口、tensor/mask 契约、checkpoint 兼容性与运行时约束）、`Testing Decisions` 与 `Out of Scope` 并发布到 issue tracker（标 `exp` 或 `eng`），随后询问下一步：**继续实现**（在当前会话按 `docs/agents/issue-tracker.md` 接着写）、**Delegate**（派给新 subagent 或其他 agent，如 T3 Code `delegate_task`，仅传上下文指针而不重复粘贴全文），还是 **Later**（先留着以后做）。
 
 ### 🧭 [design](../skills/design/SKILL.md)
 
@@ -90,7 +90,7 @@ pipeline / 方法 / 架构图的统一风格：版式、配色（带色值和面
 这个 repo 建立在 [**mattpocock/skills**](https://github.com/mattpocock/skills)（Matt Pocock 的 *Skills For Real Engineers*）之上。
 
 - **`setup-research`** 改编自他的 `setup-matt-pocock-skills`，将 GitHub Issues / 本地 markdown tracker 配置及 issue 执行规约与科研环境探测、静态文档指针结合在一起。
-- **`to-spec`** 改编自他的 `to-spec`，去掉了 `User Stories`，针对科研与 ML 契约改写了 `Implementation Decisions` 与 `Testing Decisions`，并在发单后支持委派或先留待做。
+- **`to-spec`** 改编自他的 `to-spec`，去掉了 `User Stories`，针对科研与 ML 契约改写了 `Implementation Decisions` 与 `Testing Decisions`，并在发单后支持继续实现、委派或稍后再做。
 - **`grill-me`** 沿用了他的 `grilling` 追问循环正文。
 - **`writing-for-agents`** 是他的作品，逐字拷贝。
 

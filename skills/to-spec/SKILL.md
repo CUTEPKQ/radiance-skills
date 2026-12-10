@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: Turn the current conversation into a research or engineering spec, publish it to the issue tracker, and optionally delegate it.
+description: Turn the current conversation into a research or engineering spec, publish it to the issue tracker, and choose how to proceed.
 argument-hint: "(optional) short title or focus"
 disable-model-invocation: true
 ---
@@ -14,8 +14,9 @@ Synthesize the current conversation and codebase understanding into a spec and p
 1. Explore the repo if needed, following `docs/agents/research-docs.md`. Verify cited metrics or baseline values against code or logs; tag anything unconfirmed `unverified`.
 2. Write the spec using `<spec-template>` and publish it to the issue tracker with label/type `exp` or `eng`.
 3. **Ask how to proceed** (show the issue link or path):
+   - **Implement here**: continue implementing in this session (following `docs/agents/issue-tracker.md`) while full context is live.
    - **Delegate**: spin up a fresh subagent or another agent (e.g. T3 Code `delegate_task`, with requested model/provider or worktree), briefed sparsely via context pointers (issue link/path, `docs/agents/issue-tracker.md`, `docs/agents/research-docs.md`) rather than re-pasting the spec.
-   - **Stop here**: leave the issue open for later.
+   - **Later**: leave the issue open for a future session.
 
 <spec-template>
 

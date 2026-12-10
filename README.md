@@ -47,7 +47,7 @@ Pick the skills you want and which agents to install them on. Update later with 
 ```bash
 /setup-research          # once per project — configure issue tracker, commands, layout, and doc pointers
 /grill-me                # stress-test a plan or design until every branch is settled
-/to-spec                 # skip if implementing directly — publish a spec issue to delegate or save for later
+/to-spec                 # publish a spec issue, then implement here, delegate, or save for later
 /design                  # write or update Design.md directly
 /pipeline-figure-style   # draw or critique a method figure
 /academic-page           # turn a report or memo into a single-page HTML
@@ -67,7 +67,7 @@ Run it before an experiment, not after: it forces the questions that are expensi
 
 ### 📋 [to-spec](./skills/to-spec/SKILL.md)
 
-Skip `/to-spec` when implementing directly in this session; reach for it when you want to track a formal experiment, save work for later, or delegate cleanly. Synthesizes what you agreed into `Problem Statement`, `Solution`, `Implementation Decisions` (modules, tensor/mask contracts, checkpoint compatibility, runtime constraints), `Testing Decisions`, and `Out of Scope`, publishes the issue (tagged `exp` or `eng`), then asks whether to **delegate** to a fresh subagent or another agent (e.g. T3 Code `delegate_task`, briefed via context pointers) or **leave it open** for later. Any delegated agent follows the execution and run-logging conventions in `docs/agents/issue-tracker.md`.
+Optional after `/grill-me` (small changes can go straight to code; use `/to-spec` when you want an issue record first). Synthesizes what you agreed into `Problem Statement`, `Solution`, `Implementation Decisions` (modules, tensor/mask contracts, checkpoint compatibility, runtime constraints), `Testing Decisions`, and `Out of Scope`, publishes the issue (tagged `exp` or `eng`), then asks whether to **implement here** (following `docs/agents/issue-tracker.md`), **delegate** to a fresh subagent or another agent (e.g. T3 Code `delegate_task`, briefed via context pointers), or **later** (leave the issue open for a future session).
 
 ### 🧭 [design](./skills/design/SKILL.md)
 
@@ -90,7 +90,7 @@ Builds or restyles a single-page research HTML (report, survey memo, experiment 
 This repo stands on [**mattpocock/skills**](https://github.com/mattpocock/skills) — Matt Pocock's *Skills For Real Engineers*.
 
 - **`setup-research`** is adapted from his `setup-matt-pocock-skills`, pairing GitHub Issues / local markdown tracker scaffolding and issue-working rules with research environment discovery and static doc pointers.
-- **`to-spec`** is adapted from his `to-spec`, dropping `User Stories`, tailoring `Implementation Decisions` and `Testing Decisions` for ML/research contracts, and adding a post-publish choice to delegate or leave open.
+- **`to-spec`** is adapted from his `to-spec`, dropping `User Stories`, tailoring `Implementation Decisions` and `Testing Decisions` for ML/research contracts, and adding a post-publish choice to implement here, delegate, or save for later.
 - **`grill-me`** is his `grilling` interview loop verbatim.
 - **`writing-for-agents`** is his work, copied verbatim.
 
